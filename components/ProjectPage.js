@@ -208,6 +208,7 @@ export function GetMediaArr(videoString, imageString){
             },
             thumb: "assets/images/video-placeholder.png"
         };
+		if (videoString.includes("drive.google.com")) obj = {src: GetVideoURL(videoString).replace("uc?id=", "file/d/") + "/preview", iframe: true, thumb: obj.thumb};
 
         // add video element at the beginning of mediaArr
         mediaArr.unshift(obj);
