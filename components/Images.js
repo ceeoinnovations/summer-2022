@@ -7,10 +7,10 @@ export default function GetImageURL(image){
         const url = new URL(image); 
         const urlParams = new URLSearchParams(url.search); // google form auto-generated link
         if (urlParams.get("id")){
-            return `https://drive.google.com/uc?export=view&id=${urlParams.get("id")}`; 
+            return `https://lh3.googleusercontent.com/d/${urlParams.get("id")}`;
         }else{
             const id = image.split('/').slice(-2)[0]; // other google links
-            return `https://drive.google.com/uc?export=view&id=${id}`;
+            return `https://lh3.googleusercontent.com/d/${id}`;
         }
     }else{
         return image; // in case of local path or other urls, return it as it is
